@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link href="styles/style.css" rel="stylesheet" />
+    <link href="styles/waves.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://use.typekit.net/utu2ydx.css" />
+    <title>machinesix works</title>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/waves.js" defer></script>
+  </head>
+  <body>
+    <canvas></canvas>
+    <main class="orbit">
+      <h1>
+        <img
+          src="images/m6logospinwhite.gif"
+          alt="a stylized logo featuring a star design next to the characters 'M6', representing the artist Machinesix, slowly rotating. created by gunz.wav"
+        />
+      </h1>
+      <nav class="menu">
+        <svg viewBox="0 0 600 600">
+          <g class="needle">
+            <polygon class="tip" points="300,100 312,300 288,300" />
+            <polygon class="tail" points="300,500 312,300 288,300" />
+          </g>
+          <path
+            id="arch"
+            d="M 300 530 A 230 230 0 0 1 300 70 A 230 230 0 0 1 300 530"
+            fill="none"
+            stroke="none"
+          />
+          <a href="blog.html" data-angle="-59">
+            <text>
+              <textPath href="#arch" startOffset="33.7%">blog</textPath>
+            </text>
+          </a>
+          <a href="projects.html" data-angle="-7">
+            <text>
+              <textPath href="#arch" startOffset="48%">projects</textPath>
+            </text>
+          </a>
+          <a href="releases.html" data-angle="52">
+            <text>
+              <textPath href="#arch" startOffset="64.3%">releases</textPath>
+            </text>
+          </a>
+          <path
+            id="bend"
+            d="M 150 21 Q 300 119 450 21"
+            fill="none"
+            stroke="none"
+          />
+          <a
+            class="low"
+            href="downloads.html"
+            data-angle="113"
+            style="--angle: 113deg; --flip: -180deg"
+          >
+            <text>
+              <textPath href="#bend" startOffset="50%">downloads</textPath>
+            </text>
+          </a>
+          <a
+            class="low"
+            href="calendar.html"
+            data-angle="172"
+            style="--angle: 172deg; --flip: -180deg"
+          >
+            <text>
+              <textPath href="#bend" startOffset="50%">calendar</textPath>
+            </text>
+          </a>
+          <a
+            class="low"
+            href="more.html"
+            data-angle="-144"
+            style="--angle: -144deg; --flip: 180deg"
+          >
+            <text>
+              <textPath href="#bend" startOffset="50%">more</textPath>
+            </text>
+          </a>
+          <a
+            class="low"
+            href="about.html"
+            data-angle="-103"
+            style="--angle: -103deg; --flip: 180deg"
+          >
+            <text>
+              <textPath href="#bend" startOffset="50%">about</textPath>
+            </text>
+          </a>
+        </svg>
+      </nav>
+      <span class="flyer" aria-hidden="true"></span>
+    </main>
+  </body>
+</html>

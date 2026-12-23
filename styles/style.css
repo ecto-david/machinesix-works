@@ -1,0 +1,213 @@
+:root {
+  --color-background: #16331c;
+  --color-text: #ffffff;
+  --color-link: #74cee1;
+  --color-highlight: #de0f8d;
+  --radius: clamp(100px, 36vw, 200px);
+}
+
+html {
+  /* px means "pixels". The base font size is now 10 pixels high */
+  font-size: 10px;
+  /* Replace PLACEHOLDER with the font-family property value you got from Google Fonts */
+  font-family: "proxima-nova", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+h1 {
+  font-size: clamp(28px, 10vw, 80px);
+  text-align: left;
+}
+h2 {
+  font-size: 35px;
+  font-variant-caps: all-small-caps;
+}
+p,
+li {
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+a {
+  color: var(--color-link);
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 25%;
+}
+
+.page_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.page_header h1 {
+  margin: 0;
+  font-size: clamp(28px, 8vw, 30px);
+}
+
+.arrow {
+  font-size: 28px;
+  padding: 10px;
+  text-decoration: none;
+}
+
+.orbit {
+  max-width: 600px;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbit svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.orbit img {
+  width: calc(var(--radius) * 1.7);
+  max-width: none;
+  margin: -30px, auto;
+}
+
+.orbit h1 {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+svg text {
+  font-size: 40px;
+  fill: var(--color-link);
+  text-anchor: middle;
+  transition:
+    fill 0.5s,
+    opacity 0.5s,
+    transform 0.8s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+svg:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) text {
+  opacity: 0.3;
+}
+
+a:hover text,
+a:focus-visible text {
+  fill: white;
+}
+
+.tip {
+  fill: var(--color-link);
+}
+
+.tail {
+  fill: var(--color-link);
+  opacity: 0.35;
+}
+
+.needle {
+  transform-origin: center;
+  transform: rotate(0deg);
+  transition: transform 0.5s;
+}
+
+body:has(.orbit) {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.orbit img,
+a[href="index.html"] img {
+  view-transition-name: logo;
+}
+
+::view-transition-group(logo),
+::view-transition-group(title) {
+  animation-duration: 1.4s;
+}
+
+a[href="index.html"] img {
+  width: 150px;
+  max-width: 400px;
+  margin: -30px auto -45px;
+}
+
+svg a {
+  transform-origin: center;
+  transition: transform 0.8s;
+}
+
+svg:has(.chosen) {
+  pointer-events: none;
+}
+
+svg:has(a.chosen) a:not(.chosen) text {
+  opacity: 0;
+}
+
+.chosen text {
+  fill: #ffffff;
+}
+
+svg:has(.chosen) .needle {
+  transition: transform 0.8s;
+}
+
+.flyer {
+  position: absolute;
+  top: 5.5%;
+  font-size: min(40px, 6.67vw);
+}
+
+.orbit:has(.flyer:not(:empty)) .chosen {
+  visibility: hidden;
+}
+
+.flyer:not(:empty),
+.page_header h1 {
+  view-transition-name: title;
+}
+
+::view-transition-old(title):only-child {
+  animation-duration: 0.2s;
+}
+
+.low {
+  transform: rotate(var(--angle));
+}
+
+.low text {
+  transform-box: view-box;
+  transform-origin: 300px 57.5px;
+  transform: rotate(var(--flip));
+}
+
+#bend {
+  transition: d 0.8s;
+}
+
+svg:has(.chosen) #bend {
+  d: path("M 150 126 Q 300 14 450 126");
+}
