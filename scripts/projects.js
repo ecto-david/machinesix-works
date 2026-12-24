@@ -32,6 +32,10 @@ function show() {
   const id = window.location.hash.slice(1);
 const project = document.getElementById(id) || projects[0];
   view.replaceChildren(project.content.cloneNode(true));
+  const links = document.querySelectorAll(".projects nav a");
+links.forEach((link) => {
+  link.setAttribute("aria-current", link.hash === `#${project.id}`);
+});
 }
 
 show();

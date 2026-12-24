@@ -230,6 +230,9 @@ svg:has(.chosen) .needle {
 
 .projects nav a {
   text-decoration: none;
+  .box aside button[aria-current="true"] {
+  color: var(--color-text);
+}
 }
 
 ::view-transition-old(root) {
@@ -239,4 +242,44 @@ svg:has(.chosen) .needle {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+.media {
+  display: grid;
+    grid-template-columns: 1fr calc((100% - 32px) * 8 / 17);
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+
+.media .cover {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  grid-row: span 2;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.media iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.text {
+  border: 1px solid var(--color-text);
+  padding: 16px 20px;
+}
+
+.text h3 {
+  margin: 0 0 8px;
+  line-height: 1.2;
+  font-size: 20px;
+  font-variant-caps: all-small-caps;
+}
+
+.text p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+  font-weight: 400;
 }
