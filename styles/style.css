@@ -229,11 +229,12 @@ svg:has(.chosen) .needle {
 }
 
 .projects nav a {
-  text-decoration: none;
-  .box aside button[aria-current="true"] {
+  text-decoration: none;}
+
+.projects nav a[aria-current="true"] {
   color: var(--color-text);
 }
-}
+
 
 ::view-transition-old(root) {
   display: none;
