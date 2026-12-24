@@ -8,9 +8,11 @@
     <title>machinesix releases</title>
     <link href="styles/waves.css" rel="stylesheet" />
     <script src="scripts/waves.js" defer blocking="render"></script>
+    <script src="scripts/releases.js" defer></script>
   </head>
 
-  <body> <canvas></canvas>
+  <body>
+    <canvas></canvas>
     <a href="index.html">
       <img
         src="images/m6logospinwhite.gif"
@@ -26,40 +28,32 @@
         >→</a
       >
     </header>
-    <article class="releases">
-      <section class="release_title">
-        <h2>Crystal Cross</h2>
-      </section>
-      <section class="release_cover">
-        <img
-          src="images/release-cover-arts/crystalcross.png"
-          alt="A white cross floating over a bright blue ocean"
-        />
-      </section>
-      <section class="release_desc">
-        <p>
-          8 track instrumental album fully written, produced and engineered by
-          Machinesix. Artwork by John Welch.
-          <a href="https://ecto.lsnto.me/crystalcross">Listen here.</a>
-        </p>
-      </section>
-    </article>
-    <article class="releases">
-      <section class="release_title">
-        <h2>Till the end of time</h2>
-      </section>
-      <section class="release_cover">
-        <img
-          src="images/release-cover-arts/tteot.jpg"
-          alt="An abstract, vividly blue canvas with textues and faint images of feathers falling"
-        />
-      </section>
-      <section class="release_desc">
-        <p>
-          Single featuring STAR BBY, produced by Wrex Mason
-          <a href="https://ecto.lsnto.me/tteot">Listen here.</a>
-        </p>
-      </section>
-    </article>
+    <main class="catalog">
+      <input
+        class="search"
+        type="search"
+        placeholder="search releases"
+        aria-label="search releases"
+      />
+      <div class="cards">
+        <article
+          class="release"
+          data-title="Crystal Cross"
+          data-cover="crystalcross.png"
+          data-alt="A white cross floating over a bright blue ocean"
+          data-listen="https://ecto.lsnto.me/crystalcross"
+          data-tags="album instrumental John Welch"
+        ></article>
+        <article
+          class="release"
+          data-title="Till the end of time"
+          data-cover="tteot.jpg"
+          data-alt="An abstract, vividly blue canvas with textures and faint images of feathers falling"
+          data-listen="https://ecto.lsnto.me/tteot"
+          data-tags="single STAR BBY Wrex Mason"
+        ></article>
+      </div>
+      <p class="nothing" hidden>No releases match that search.</p>
+    </main>
   </body>
 </html>
