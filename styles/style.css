@@ -284,3 +284,28 @@ svg:has(.chosen) .needle {
   line-height: 1.5;
   font-weight: 400;
 }
+
+@media (max-width: 900px) {
+  .projects {
+    display: block;
+    height: auto;
+  }
+
+  .projects nav,
+  .projects section {
+    overflow-y: visible;
+  }
+
+  .projects section {
+    min-height: 100dvh;
+  }
+
+  .media {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .media .cover {
+    grid-row: auto;
+  }
+}

@@ -22,6 +22,11 @@ projects.forEach((project) => {
   }
   name.append(project.dataset.title);
   name.href = `#${project.id}`;
+    name.addEventListener("click", () => {
+    if (window.innerWidth <= 900) {
+      view.scrollIntoView({ behavior: "smooth" });
+    }
+  });
 
   const card = document.createElement("li");
   card.append(name);
