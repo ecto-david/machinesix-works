@@ -1,7 +1,31 @@
 const needle = document.querySelector(".needle");
 const links = document.querySelectorAll("svg a");
 const flyer = document.querySelector(".flyer");
+const bend = document.querySelector("#bend");
 let current = 0;
+let bendFrame = 0;
+let bendAmount = 0;
+
+const setBend = (amount) => {
+  const ends = 21 + 105 * amount;
+  const middle = 119 - 105 * amount;
+  bend.setAttribute("d", `M 150 ${ends} Q 300 ${middle} 450 ${ends}`);
+  bendAmount = amount;
+};
+
+const flipBend = (target) => {
+  cancelAnimationFrame(bendFrame);
+  const from = bendAmount;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min(Math.max((now - start) / 800, 0), 1);
+    setBend(from + (target - from) * progress);
+    if (progress < 1) {
+      bendFrame = requestAnimationFrame(step);
+    }
+  };
+  bendFrame = requestAnimationFrame(step);
+};
 
 links.forEach((link) => {
   const pointNeedle = () => {
@@ -15,6 +39,7 @@ links.forEach((link) => {
     }
 
     current = current + turn;
+    needle.style.transition = "";
     needle.style.transform = `rotate(${current}deg)`;
   };
   link.addEventListener("mouseenter", pointNeedle);
@@ -32,6 +57,7 @@ links.forEach((link) => {
         if (link.classList.contains("low")) {
           link.style.transform = "rotate(0deg)";
           word.style.transform = "rotate(0deg)";
+          flipBend(1);
         }
         setTimeout(() => {
           flyer.textContent = word.textContent.trim();
@@ -41,12 +67,31 @@ links.forEach((link) => {
     }
   });
 });
-window.addEventListener("pageshow", () => {
+const rideBack = () => {
+  needle.style.transition = "transform 0.8s";
   needle.style.transform = `rotate(${current}deg)`;
   flyer.textContent = "";
+  flipBend(0);
   links.forEach((link) => {
     link.classList.remove("chosen");
     link.style.transform = "";
     link.querySelector("text").style.transform = "";
   });
+};
+
+window.addEventListener("pagereveal", (event) => {
+  if (flyer.textContent === "") {
+    return;
+  }
+  if (event.viewTransition) {
+    event.viewTransition.finished.then(rideBack);
+  } else {
+    rideBack();
+  }
+});
+
+window.addEventListener("pageshow", () => {
+  if (!("onpagereveal" in window)) {
+    rideBack();
+  }
 });

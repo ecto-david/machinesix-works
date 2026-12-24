@@ -204,10 +204,3 @@ svg:has(.chosen) .needle {
   transform: rotate(var(--flip));
 }
 
-#bend {
-  transition: d 0.8s;
-}
-
-svg:has(.chosen) #bend {
-  d: path("M 150 126 Q 300 14 450 126");
-}

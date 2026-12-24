@@ -1,8 +1,10 @@
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-canvas.width = Math.ceil(window.innerWidth / 4);
-canvas.height = Math.ceil(window.innerHeight / 4);
-ctx.fillStyle = "#255631";
+const fit = () => {
+  canvas.width = Math.ceil(window.innerWidth / 4);
+  canvas.height = Math.ceil(window.innerHeight / 4);
+};
+fit();
 const bayer = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -25,3 +27,7 @@ const draw = () => {
   time += 0.004;
 };
 setInterval(draw, 100);
+window.addEventListener("resize", () => {
+  fit();
+  draw();
+});
