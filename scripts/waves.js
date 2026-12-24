@@ -12,8 +12,8 @@ const bayer = [
   [15, 7, 13, 5],
 ];
 const greens = ["#0e2212", "#16331c", "#1d4426", "#255631"];
-let time = 0;
 const draw = () => {
+  const time = Date.now() / 25000;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (let y = 0; y < Math.ceil(window.innerHeight / 4); y++) {
     for (let x = 0; x < Math.ceil(window.innerWidth / 4); x++) {
@@ -24,10 +24,11 @@ const draw = () => {
       ctx.fillRect(x, y, 1, 1);
     }
   }
-  time += 0.004;
 };
+draw();
 setInterval(draw, 100);
 window.addEventListener("resize", () => {
   fit();
   draw();
 });
+window.addEventListener("pageshow", draw);
