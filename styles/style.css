@@ -204,3 +204,17 @@ svg:has(.chosen) .needle {
   transform: rotate(var(--flip));
 }
 
+.projects {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
