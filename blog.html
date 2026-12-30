@@ -8,9 +8,13 @@
     <title>machinesix blog</title>
     <link href="styles/waves.css" rel="stylesheet" />
     <script src="scripts/waves.js" defer blocking="render"></script>
+    <link href="styles/blog.css" rel="stylesheet" />
+    <script src="scripts/copy.js" defer></script>
+    <script src="scripts/blog.js" defer></script>
   </head>
 
-  <body> <canvas></canvas>
+  <body>
+    <canvas></canvas>
     <a href="index.html">
       <img
         src="images/m6logospinwhite.gif"
@@ -24,5 +28,24 @@
         >→</a
       >
     </header>
+    <main class="feed">
+      <p class="message">Loading posts...</p>
+      <template>
+        <article class="entry">
+          <time><span class="day"></span> <span class="year"></span></time>
+          <div class="post">
+            <img class="cover" alt="" loading="lazy" />
+            <div class="words">
+              <h2><a></a></h2>
+              <div class="body"></div>
+              <div class="share">
+                <a class="button">keep reading</a>
+                <button class="copy">copy link</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </template>
+    </main>
   </body>
 </html>

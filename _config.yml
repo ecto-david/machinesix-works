@@ -1,0 +1,8 @@
+permalink: /blog/:title
+future: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

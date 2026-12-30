@@ -1,0 +1,235 @@
+/* ---------- THE FEED ---------- */
+
+.feed,
+.whole {
+  margin: 32px 0 96px;
+  padding: 0 clamp(8px, 4vw, 72px);
+}
+
+.message {
+  margin: 0;
+  text-align: center;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.entry time {
+  padding-top: 24px;
+  font-size: 24px;
+  line-height: 1.1;
+  text-align: right;
+  font-variant-caps: all-small-caps;
+}
+
+.entry .year {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ---------- ONE POST ---------- */
+
+.post {
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border: 1px solid #ffffff40;
+  border-radius: 22px;
+  background: #0e2212;
+}
+
+.post .cover {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 20px;
+  border-radius: 12px;
+}
+
+.feed .post:has(.button) .cover {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.words {
+  overflow-wrap: break-word;
+}
+
+.words > h2 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 2.6vw, 48px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.words h2 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.words h2 a:hover,
+.words h2 a:focus-visible {
+  color: var(--color-link);
+}
+
+.whole .words > h2 {
+  margin-bottom: 8px;
+  font-size: clamp(34px, 3.4vw, 64px);
+}
+
+.whole .date {
+  margin: 0 0 24px;
+}
+
+/* ---------- WHAT THE EDITOR WRITES ---------- */
+
+.body {
+  max-width: 900px;
+}
+
+.words p,
+.words li {
+  font-size: clamp(18px, 1.25vw, 22px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.body p,
+.body ul,
+.body ol {
+  margin: 0 0 16px;
+}
+
+.body :is(h1, h2, h3, h4) {
+  margin: 32px 0 10px;
+  font-size: 26px;
+  line-height: 1.1;
+  font-variant-caps: all-small-caps;
+}
+
+.body blockquote {
+  margin: 28px 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--color-link);
+}
+
+.body img {
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.body iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+
+.body iframe[src*="youtube"] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.body pre {
+  overflow-x: auto;
+  font-size: 16px;
+}
+
+/* ---------- SHARING AND MOVING AROUND ---------- */
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.share .button {
+  padding: 11px 22px 13px;
+}
+
+.copy {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.turn {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: clamp(15px, 4vw, 18px);
+}
+
+.turn a {
+  text-decoration: none;
+}
+
+.turn a:hover,
+.turn a:focus-visible {
+  text-decoration: underline;
+}
+
+.turn span:last-child {
+  text-align: right;
+}
+
+/* ---------- WIDE SCREENS: PICTURE BESIDE THE WORDS ---------- */
+
+@media (min-width: 1000px) {
+  .post:has(> .cover) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 36px;
+    padding: 24px;
+  }
+
+  .post .cover {
+    max-height: calc(100vh - 48px);
+    margin: 0;
+    object-fit: cover;
+  }
+
+  .post:has(> .cover) .words {
+    padding-top: 8px;
+  }
+
+  .whole .cover {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* ---------- PHONES ---------- */
+
+@media (max-width: 700px) {
+  .entry {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .entry time {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 0 8px 20px;
+  }
+
+  .post {
+    padding: 20px;
+  }
+}
